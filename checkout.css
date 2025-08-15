@@ -1,0 +1,79 @@
+ 
+.order-message-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+    padding: 1rem;
+    
+    
+}
+
+
+.message.container {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    max-width: 400px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto; 
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    padding-top: 50px;
+}
+
+
+.message.container h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: #333;
+}
+
+
+
+
+
+
+.message.container .cutomer-Details p {
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+    color: #444;
+    margin: 0.2rem 0;
+}
+
+
+.message.container .cutomer-Details p span {
+    color: #007bff;
+    font-weight: 500;
+    text-transform: none;
+
+}
+
+
+.message.container .btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #007bff;
+    color: white;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+
+h1{
+
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+

@@ -1,0 +1,430 @@
+ /* Universal Box-Sizing and Margin/Padding Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Changed background to your gradient, assuming it's desired for the whole body */
+    background: #E8E8E8;
+    color: #333;
+    padding-top: 80px; /* Space for the fixed header */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensure body takes at least full viewport height */
+}
+
+/* Header Styles (Desktop First) */
+header {
+    background-color: white;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Spreads items evenly across the header */
+    padding: 15px 20px;
+    width: 100%;
+    position: fixed; /* Keeps header at the top */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensures header is above other content */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: background-color 0.3s ease;
+}
+
+/* Logo Styles */
+.logo .rainbow-text {
+    font-size: 2.5rem; /* Large size for desktop */
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap; /* Prevent logo text from wrapping */
+}
+
+/* Search Container Styles */
+.search-container {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #ccc;
+    border-radius: 50px;
+    background-color: #fff;
+    width: 450px; /* Fixed width for desktop */
+    padding: 5px 10px;
+    transition: border 0.3s ease;
+}
+
+.search-container input {
+    flex: 1; /* Input takes up available space */
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 50px;
+}
+
+.search-container button {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+/* Login/Cart Group Styles (Desktop) */
+.login-cart {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between items */
+}
+
+/* Button Styles (Sign Up, Sell Now, Login) */
+.login, .signup, .sell-now-button { /* Added .sell-now-button class */
+    background-color: #4CAF50;
+    color: white;
+    padding: 18px 18px; /* Generous padding for desktop */
+    font-size: 15px;
+    border-radius: 30px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.3s ease;
+    white-space: nowrap; /* Prevent text from wrapping */
+}
+
+/* Cart Icon and Count Styles */
+.cart {
+    background: none;
+    border: none;
+    font-size: 29px; /* Large icon for desktop */
+    color: #4CAF50;
+    cursor: pointer;
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cart span {
+    font-size: 25px; /* Large count for desktop */
+}
+
+/* User Profile Picture Styles */
+.user-pic img {
+    width: 50px; /* Desktop size */
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    display: block; /* Ensures proper display */
+}
+
+/* Sub-Menu Wrap Styles (for profile dropdown) */
+.sub-menu-wrap {
+    position: absolute;
+    top: 100%; /* Position below the header */
+    right: 0%; /* Aligned to the right */
+    width: 320px; /* Desktop width */
+    max-height: 0px; /* Hidden by default */
+    overflow: hidden;
+    transition: max-height 0.5s; /* Smooth transition for opening */
+    overflow-y: auto; /* Allow scrolling if content is too long */
+    background: #f9f9f9;
+    box-shadow: 0 0 10px rgba(0,0,0,0.15); /* Added shadow */
+    border-radius: 10px; /* Added border-radius */
+    z-index: 999; /* Ensure it's above other content but below header */
+}
+
+.sub-menu-wrap.open-menu {
+    max-height: 400px; /* Max height when open */
+}
+
+/* Sub-Menu Content Styles */
+.sub-menu {
+    background: #fff;
+    padding: 20px;
+    margin-right: 30px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px; /* Add some space below user info */
+}
+
+.user-info h3 {
+    font-size: 30px;
+    color: #333333;
+    font-weight: bold;
+}
+
+.user-info img {
+    width: 60px;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.sub-menu hr {
+    border: 0;
+    height: 1px;
+    width: 99%;
+    background: #ccc;
+    margin: 15px 0 10px;
+}
+
+.sub-menu-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #525252;
+    margin: 12px 0;
+    transition: color 0.3s ease; /* Smooth transition for hover */
+}
+
+.sub-menu-link p {
+    width: 100%;
+    font-weight: bold; /* Resetting bold from global rule if any */
+}
+
+.sub-menu-link img {
+    width: 40px;
+    background: #e5e5e5;
+    border-radius: 50%;
+    padding: 8px;
+    margin-right: 15px;
+}
+
+.sub-menu-link span {
+    font-size: 22px;
+    transition: transform 0.5s;
+}
+
+.sub-menu-link:hover span {
+    transform: translateX(5px);
+}
+
+.sub-menu-link:hover p {
+    font-weight: 600;
+    color: #ff6f61;
+}
+
+/* Category Bar Styles */
+.category-bar {
+    width: 250px; /* Desktop width */
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 30px 20px; /* Positioning on desktop */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.category-bar h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    color: #4CAF50;
+}
+
+.category-bar ul {
+    list-style: none;
+}
+
+.category-bar li {
+    background: #f1f1f1;
+    margin: 10px 0;
+    padding: 12px;
+    text-align: center;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+.category-bar a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+}
+
+.category-bar li:hover {
+    background: #4CAF50;
+}
+
+.category-bar li:hover a {
+    color: white;
+}
+
+/* Global h3 style (ensure this isn't overriding specific h3s negatively) */
+h3 {
+    font-weight: bold;
+    font-size: 30px;
+    color: #5bc0de;
+}
+
+/* ===================================================================================== */
+/* Mobile Responsiveness - Media Queries */
+/* ===================================================================================== */
+
+/* Styles for screens smaller than 768px (tablets in portrait, larger phones) */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap; /* Allows items to wrap to the next line */
+        justify-content: space-between; /* Distributes items with space between them */
+        padding: 10px 15px;
+        height: auto;
+        align-items: center;
+    }
+
+    .logo .rainbow-text {
+        font-size: 1.8rem;
+        order: 1; /* Position logo first */
+        /* flex-grow: 1; */ /* Removed flex-grow to keep logo at natural size */
+        margin-right: auto; /* Push subsequent flex items to the right */
+        text-align: left; /* Keep logo left-aligned */
+        flex-basis: auto; /* Allow logo to take only its necessary width */
+    }
+
+    /* Adjust the login-cart container for mobile */
+    .login-cart {
+        order: 2; /* Position login-cart after the logo on the first line */
+        display: flex; /* Make it a flex container so its children can be arranged */
+        align-items: center;
+        gap: 8px; /* Reduce gap between cart and profile for tighter fit */
+        flex-wrap: wrap; /* Allow its children to wrap if needed */
+        justify-content: flex-end; /* Align items to the right within this container */
+        flex-basis: auto; /* Allow it to take only necessary width */
+    }
+
+    /* Inside login-cart, reorder and style elements for mobile */
+    .cart {
+        order: 1; /* Cart icon comes first in login-cart */
+        padding: 8px; /* Smaller padding */
+        font-size: 22px; /* Make icon larger */
+        gap: 3px; /* Smaller gap between icon and number */
+    }
+
+    .cart span {
+        font-size: 18px; /* Make count larger */
+    }
+
+    .user-pic img {
+        order: 2; /* Profile picture comes after cart */
+        width: 40px; /* Make profile picture larger */
+        height: 40px;
+        margin-left: 5px; /* Add some margin to separate it from the cart */
+    }
+
+    .sell-now-button {
+        order: 3; /* Push sell-now button to the third position inside login-cart */
+        flex-basis: 100%; /* Force it to take full width and wrap to a new line */
+        padding: 10px 15px; /* Adjust padding */
+        font-size: 14px; /* Adjust font size */
+        margin-top: 10px; /* Add space above the button */
+        /* To "leave sell now where it is" and make it align below logo, we use text-align and possibly margin */
+        text-align: center; /* Center the button on its new line */
+        border-radius: 20px; /* Slightly less rounded */
+        margin-left: 0; /* Ensure no extra margin pushes it right */
+        margin-right: auto; /* Push it to the left side if login-cart is full width */
+    }
+    
+    .login { /* Assuming "Login" button is hidden too */
+        display: none; /* Hide the login button on mobile */
+    }
+
+    .signup {
+        display: none; /* Hide the sign up button on mobile */
+    }
+
+    /* Adjust search container for better mobile fit */
+    .search-container {
+        order: 3; /* Ensure search bar is on the last line */
+        width: 95%; /* Make search bar almost full width */
+        margin: 10px auto; /* Center the search bar with vertical spacing */
+    }
+
+    .search-container input {
+        padding: 10px 15px;
+        font-size: 15px;
+    }
+
+    .search-container button {
+        padding: 10px 15px;
+        font-size: 15px;
+    }
+
+    /* Sub-menu adjustments for full-width display on mobile */
+    .sub-menu-wrap {
+        width: 100%;
+        left: 0;
+        right: auto;
+        border-radius: 0 0 10px 10px;
+    }
+
+    .category-bar {
+        width: 95%;
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .category-bar h3 {
+        font-size: 1.2rem;
+    }
+
+    .category-bar li {
+        padding: 10px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Styles for screens smaller than 480px (smaller phones) */
+@media (max-width: 480px) {
+    .logo .rainbow-text {
+        font-size: 1.6rem;
+    }
+
+    .cart {
+        padding: 6px;
+        font-size: 20px;
+    }
+
+    .cart span {
+        font-size: 16px;
+    }
+
+    .user-pic img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .sell-now-button {
+        padding: 8px 12px;
+        font-size: 13px;
+        margin-top: 8px; /* Smaller top margin for smaller screens */
+    }
+
+    .search-container {
+        width: 98%;
+        margin: 8px auto;
+    }
+
+    .search-container input {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .search-container button {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .category-bar {
+        width: 98%;
+        margin: 10px auto;
+    }
+
+    .category-bar li {
+        padding: 8px;
+        font-size: 0.9rem;
+    }

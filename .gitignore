@@ -1,0 +1,11 @@
+# Local database credentials — never commit
+config.local.php
+
+# User-uploaded content
+ProductImages/
+ProfilePictures/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

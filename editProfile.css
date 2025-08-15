@@ -1,0 +1,59 @@
+ 
+.update-profile {
+    min-height: 100vh;
+    background: #232f3e; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+.update-profile form {
+    text-align: center;
+    padding: 20px;
+    width: 400px;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+
+.update-profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px; 
+    border: 3px solid #ff9900; 
+    padding: 5px;
+}
+
+
+.form-control {
+    width: 100%; 
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #ff9900; 
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #e68a00;
+}
