@@ -5,7 +5,11 @@ Anyone can register, list a product with photographs and a price, browse by cate
 seller about a listing, and check out. Administrators get a dashboard covering users, listings
 and orders.
 
-Built with PHP and MySQL, no framework.
+Built with PHP and MySQL, no framework. **This was the first website I ever built.**
+
+> **Note on the live site:** SellitZA was hosted on InfinityFree while the project was
+> running. That hosting subscription has ended, so there is no public URL to visit any
+> more — the project runs locally, and the screenshots here were taken from the live site.
 
 <p align="center">
   <img src="docs/screenshots/03-homepage.png" width="410">
@@ -196,8 +200,13 @@ live user rows and password hashes, which are not in this repository.
 
 ## About this project
 
-SellitZA was built as a full-stack university project. I designed the database, wrote every
-page, and deployed it to shared hosting.
+**This is the first website I ever built.** It was a full-stack university project: I designed
+the database, wrote every page, and deployed it to shared hosting on InfinityFree, where it ran
+as a live site.
+
+That hosting subscription has since ended, so there is no public URL to visit any more. The
+project runs locally instead — follow the [Getting started](#getting-started) steps above and it
+comes up on `localhost`. The screenshots below were captured from the site while it was live.
 
 It has since been restructured. The version I originally submitted worked, but it was organised
 the way a first PHP project usually is: every page was a standalone file that opened its own
