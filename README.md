@@ -151,7 +151,7 @@ hands data to a view. SQL lives only in `src/Repository/`, and markup lives only
 
 ## Security
 
-The choices below are deliberate, and were verified by running the application:
+The choices below are deliberate:
 
 - **Credentials are never committed.** The database password lives in `config/config.local.php`,
   which is git-ignored. `config/config.example.php` shows the shape with placeholder values.
@@ -201,39 +201,30 @@ live user rows and password hashes, which are not in this repository.
 ## About this project
 
 **This is the first website I ever built.** It was a full-stack university project: I designed
-the database, wrote every page, and deployed it to shared hosting on InfinityFree, where it ran
-as a live site.
+the database schema, wrote every page, built the administrator dashboard, and deployed it to
+shared hosting on InfinityFree, where it ran as a live site.
 
 That hosting subscription has since ended, so there is no public URL to visit any more. The
 project runs locally instead — follow the [Getting started](#getting-started) steps above and it
-comes up on `localhost`. The screenshots below were captured from the site while it was live.
+comes up on `localhost`. The screenshots here were captured from the site while it was live.
 
-It has since been restructured. The version I originally submitted worked, but it was organised
-the way a first PHP project usually is: every page was a standalone file that opened its own
-database connection and carried its own copy of the header, the stylesheet and the JavaScript.
-The clearest symptom was the category pages. `Automotive.php`, `Clothing.php`,
-`Dailyessentials.php`, `Electronics.php`, `Jewelry.php`, `Toys.php` and `h&b.php` came to 2,618
-lines between them and differed only in the category id inside a single query.
+Design decisions worth calling out:
 
-The rewrite kept the behaviour and changed the shape:
+- **One page serves all seven categories.** The category id is resolved from the URL and passed
+  to a single query, rather than maintaining a separate page per category.
+- **SQL is confined to `src/Repository/`.** Each table has one class that owns its queries, so
+  the page files stay focused on handling the request.
+- **Only `public/` is reachable by the browser.** Application code and configuration sit above
+  the web root where they cannot be requested directly.
+- **One stylesheet, one script.** Shared markup lives in `templates/layout/`.
 
-| | Before | After |
-|---|---|---|
-| Category pages | 7 files, 2,618 lines | 1 file, ~60 lines |
-| CSS | ~215 lines repeated per page | 1 stylesheet |
-| Database credentials | Hardcoded in a committed file | Git-ignored local config |
-| SQL | Spread through the page files | Confined to `src/Repository/` |
-| Web root | Project root, exposing everything | `public/` only |
+### Things I would add next
 
-### What I would do differently next
-
-- **Add a test suite.** The rewrite was verified by exercising the running application, which
-  caught several real mismatches against the schema. Those checks should be automated.
-- **Introduce a router** so URLs read as `/category/electronics` rather than `category.php?c=`.
-  The `.htaccess` does this for one route; it should be general.
-- **Add CSRF tokens** to the forms that change state.
-- **Support cart quantities.** The schema has no quantity column, so every cart line is one
-  item.
+- **A test suite.** The application is currently verified by hand against a local database.
+- **A router**, so URLs read as `/category/electronics` throughout rather than
+  `category.php?c=`. The `.htaccess` does this for one route; it should be general.
+- **CSRF tokens** on the forms that change state.
+- **Cart quantities.** The schema has no quantity column, so every cart line is one item.
 
 ## Licence
 
