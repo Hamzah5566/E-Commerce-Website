@@ -1,11 +1,16 @@
-# Local database credentials — never commit
-config.local.php
+# Local credentials — never commit
+config/config.local.php
+
+# Composer
+/vendor/
 
 # User-uploaded content
-ProductImages/
-ProfilePictures/
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/products/.gitkeep
+!/public/uploads/avatars/.gitkeep
 
-# OS / editor
+# Logs and OS noise
+*.log
 .DS_Store
 Thumbs.db
-*.log

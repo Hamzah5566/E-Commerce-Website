@@ -1,0 +1,19 @@
+{
+    "name": "hamzah-suleman/sellitza",
+    "description": "SellitZA - a consumer-to-consumer e-commerce marketplace built with PHP and MySQL.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "SellitZA\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

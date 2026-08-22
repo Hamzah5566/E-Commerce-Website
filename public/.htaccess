@@ -1,0 +1,19 @@
+# Deny direct access to anything outside the web root.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve existing files and directories as-is.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Allow /category/electronics as an alias for category.php?c=electronics
+    RewriteRule ^category/([a-z-]+)/?$ category.php?c=$1 [L,QSA]
+</IfModule>
+
+# Never serve uploaded files as executable code.
+<Directory "uploads">
+    php_flag engine off
+</Directory>
